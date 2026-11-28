@@ -40,3 +40,10 @@
   color: #fff !important;
   opacity: .65;
 }
+
+/* Make every part of the CRC wordmark white too. */
+.proxy-page .proxy-brand .crc-c,
+.proxy-page .proxy-brand .crc-r,
+.proxy-page .proxy-brand .crc-c2 {
+  color: #fff !important;
+}

@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const button=document.getElementById("proxy-go"), status=document.getElementById("proxy-status");
   const output=document.getElementById("proxy-response"), code=document.getElementById("proxy-response-code");
   const log=document.getElementById("proxy-log");
+  const results=document.querySelector(".proxy-results");
   if(!form)return;
   function addLog(url,result){
     const empty=log.querySelector(".proxy-log-empty");if(empty)empty.remove();
@@ -19,7 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if(PROXY_API_BASE.includes("YOUR-BACKEND-HOST")){
       status.textContent="The interface is ready. Deploy the Node.js server, then add its URL to proxy.js.";return;
     }
-    button.disabled=true;button.textContent="Sending…";status.textContent="Contacting your project server…";
+    button.disabled=true;button.textContent="Searching…";status.textContent="Contacting your project server…";
+    results?.classList.add("has-response");
     output.textContent="Waiting for response…";code.textContent="Loading";
     try{
       const endpoint=new URL("/api/fetch",PROXY_API_BASE);endpoint.searchParams.set("url",target.href);
@@ -28,6 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
       output.textContent=data.body||"(The approved server returned an empty response.)";
       status.textContent="Request completed.";addLog(target.href,"HTTP "+data.upstreamStatus);
     }catch(error){output.textContent=error.message||"The request failed.";code.textContent="Error";status.textContent="Could not complete the request.";addLog(target.href,"Failed");}
-    finally{button.disabled=false;button.textContent="Send request";}
+    finally{button.disabled=false;button.textContent="Search";}
   });
 });

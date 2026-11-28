@@ -4,40 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CRC Proxy - The Comic Relief Corner</title>
-  <link rel="stylesheet" href="style.css?v=proxy-search">
-  <link rel="stylesheet" href="proxy.css?v=proxy-search">
-  <script defer src="load.js?v=proxy-search"></script>
-  <script defer src="proxy.js?v=proxy-search"></script>
+  <link rel="stylesheet" href="style.css?v=crc-browser">
+  <link rel="stylesheet" href="proxy.css?v=crc-browser">
+  <script defer src="load.js?v=crc-browser"></script>
+  <script defer src="proxy.js?v=crc-browser"></script>
 </head>
 <body class="proxy-search-body">
   <div id="sidebar-container"></div>
   <div id="header-container"></div>
-  <main class="proxy-page">
-    <section class="proxy-search-home" aria-labelledby="proxy-title">
-      <div class="proxy-brand" aria-label="CRC proxy"><span class="crc-c">C</span><span class="crc-r">R</span><span class="crc-c2">C</span><span class="proxy-word"> proxy</span></div>
-      <h1 id="proxy-title">Search the web with CRC Proxy</h1>
-      <p class="proxy-intro">Search an approved website or enter its HTTPS address.</p>
-      <form id="proxy-form" class="proxy-search-form">
-        <label class="visually-hidden" for="proxy-url">Website URL</label>
-        <span class="proxy-search-icon" aria-hidden="true">⌕</span>
-        <input id="proxy-url" name="url" type="url" placeholder="Search or enter a URL" autocomplete="url" required>
-        <button type="submit" id="proxy-go">Search</button>
-      </form>
-      <p class="proxy-status" id="proxy-status" role="status" aria-live="polite">Try https://example.com or an approved httpbin.org test.</p>
-      <p class="proxy-limit-note">CRC Proxy currently previews text and JSON from approved test domains. It does not display full webpages.</p>
-    </section>
-    <section class="proxy-results" aria-labelledby="response-title">
-      <div class="proxy-results-top">
-        <h2 id="response-title">Page preview</h2>
-        <span id="proxy-response-code" class="proxy-code">No request yet</span>
+  <main class="proxy-page crc-browser">
+    <header class="crc-browser-heading">
+      <div class="proxy-brand" aria-label="CRC proxy">CRC proxy</div>
+      <p>A simple tabbed web viewer</p>
+    </header>
+    <section class="crc-browser-window" aria-label="CRC browser">
+      <div class="crc-tab-strip" id="crc-tabs" role="tablist" aria-label="Browser tabs">
+        <button class="crc-tab active" type="button" role="tab" aria-selected="true" data-tab="1">New tab <span class="crc-tab-close" aria-hidden="true">×</span></button>
+        <button class="crc-add-tab" id="crc-add-tab" type="button" aria-label="Open new tab">+</button>
       </div>
-      <pre id="proxy-response" class="proxy-response" tabindex="0">Your approved request's response will appear here.</pre>
-      <details class="proxy-history">
-        <summary>Request history</summary>
-        <ol id="proxy-log" class="proxy-log"><li class="proxy-log-empty">No requests yet.</li></ol>
-      </details>
+      <form class="crc-toolbar" id="proxy-form">
+        <button type="button" id="crc-back" title="Back" aria-label="Back">‹</button>
+        <button type="button" id="crc-forward" title="Forward" aria-label="Forward">›</button>
+        <button type="button" id="crc-refresh" title="Reload" aria-label="Reload">↻</button>
+        <button type="button" id="crc-home" title="New tab" aria-label="New tab">⌂</button>
+        <label class="visually-hidden" for="proxy-url">Website address</label>
+        <input id="proxy-url" type="text" inputmode="url" autocomplete="off" placeholder="Search or enter a website address" spellcheck="false">
+        <button type="submit" id="proxy-go">Go</button>
+      </form>
+      <div class="crc-viewer-wrap">
+        <div class="crc-welcome" id="crc-welcome">
+          <div class="crc-welcome-logo">CRC</div>
+          <h1>Where would you like to go?</h1>
+          <p>Enter a website address above to open it in this tab.</p>
+          <p class="crc-note">Some websites block being displayed inside another page. Those sites may need to be opened in a regular browser tab.</p>
+        </div>
+        <iframe id="crc-frame" title="Website viewer" src="about:blank" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="crc-browser-status" id="proxy-status" role="status" aria-live="polite">Ready — enter a website address.</div>
     </section>
-    <p class="proxy-disclaimer">CRC Proxy — only approved test domains can be opened.</p>
+    <p class="crc-privacy-note">CRC Proxy does not collect or upload your browsing history or passwords. Websites are loaded directly by your browser; access still depends on the website and network.</p>
   </main>
 </body>
 </html>

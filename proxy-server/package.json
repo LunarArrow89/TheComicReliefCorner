@@ -1,0 +1,8 @@
+{
+  "name": "comic-relief-proxy-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A restricted educational HTTP request inspector for The Comic Relief Corner",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

@@ -21,7 +21,7 @@ const server=http.createServer(async(req,res)=>{
     const upstream=await fetch(target,{method:"GET",redirect:"manual",signal:controller.signal,headers:{Accept:"text/plain, application/json"}});
     if(upstream.status>=300&&upstream.status<400){res.writeHead(502);return res.end(JSON.stringify({error:"Redirects are disabled in this demonstration."}));}
     const type=upstream.headers.get("content-type")||"";
-    if(!type.includes("text/plain")&&!type.includes("application/json")){res.writeHead(415);return res.end(JSON.stringify({error:"For safety, this demo displays text and JSON responses only."}));}
+    if(!type.includes("text/plain")&&!type.includes("application/json")){res.writeHead(415);return res.end(JSON.stringify({error:"This address returned a webpage (HTML). Proxy Lab only inspects text and JSON responses; it does not render full websites."}));}
     const reader=upstream.body.getReader(),chunks=[];let total=0;
     while(true){const{done,value}=await reader.read();if(done)break;total+=value.byteLength;
       if(total>MAX_BYTES){await reader.cancel();res.writeHead(413);return res.end(JSON.stringify({error:"The response exceeded the 500 KB demo limit."}));}

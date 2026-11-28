@@ -3,7 +3,7 @@
 .proxy-page{box-sizing:border-box;margin:0 auto!important;padding:0 24px 36px!important;width:100%!important;max-width:1000px!important;min-height:calc(100vh - 110px);display:flex;flex-direction:column;align-items:center}
 .proxy-search-home{width:100%;max-width:720px;margin:clamp(90px,17vh,170px) auto 32px;text-align:center}
 .proxy-brand{font-family:Arial,sans-serif;font-size:clamp(58px,9vw,82px);font-weight:600;letter-spacing:-5px;line-height:1.1;margin-bottom:22px}
-.crc-c{color:#4285f4}.crc-r{color:#ea4335}.crc-c2{color:#34a853}.proxy-word{color:inherit;font-size:.76em;font-weight:500;letter-spacing:-4px}
+.crc-c{color:#4285f4}.crc-r{color:#ea4335}.crc-c2{color:#34a853}.proxy-word{color:#fff;font-size:.76em;font-weight:500;letter-spacing:-4px}
 .proxy-search-home h1{font:400 20px/1.4 Arial,sans-serif;color:inherit;margin:0 0 8px}
 .proxy-intro{font:14px/1.5 Arial,sans-serif;color:inherit;opacity:.78;margin:0 0 24px}
 .proxy-search-form{height:54px;display:flex;align-items:center;gap:12px;border:1px solid rgba(var(--accent-rgb),.42);border-radius:28px;padding:0 8px 0 18px;background:transparent;box-shadow:0 1px 6px rgba(0,0,0,.16);transition:box-shadow .15s,border-color .15s}

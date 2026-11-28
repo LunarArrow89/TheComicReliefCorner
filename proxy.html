@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proxy Search - The Comic Relief Corner</title>
+  <title>CRC Proxy - The Comic Relief Corner</title>
   <link rel="stylesheet" href="style.css?v=proxy-search">
   <link rel="stylesheet" href="proxy.css?v=proxy-search">
   <script defer src="load.js?v=proxy-search"></script>
@@ -14,21 +14,21 @@
   <div id="header-container"></div>
   <main class="proxy-page">
     <section class="proxy-search-home" aria-labelledby="proxy-title">
-      <div class="proxy-brand" aria-hidden="true"><span class="brand-blue">P</span><span class="brand-red">r</span><span class="brand-yellow">o</span><span class="brand-blue">x</span><span class="brand-green">y</span></div>
-      <h1 id="proxy-title">Search through Proxy Lab</h1>
-      <p class="proxy-intro">Enter an approved HTTPS address to inspect its response.</p>
+      <div class="proxy-brand" aria-label="CRC proxy"><span class="crc-c">C</span><span class="crc-r">R</span><span class="crc-c2">C</span><span class="proxy-word"> proxy</span></div>
+      <h1 id="proxy-title">Search the web with CRC Proxy</h1>
+      <p class="proxy-intro">Search an approved website or enter its HTTPS address.</p>
       <form id="proxy-form" class="proxy-search-form">
         <label class="visually-hidden" for="proxy-url">Website URL</label>
         <span class="proxy-search-icon" aria-hidden="true">⌕</span>
-        <input id="proxy-url" name="url" type="url" placeholder="Enter a website URL" autocomplete="url" required>
+        <input id="proxy-url" name="url" type="url" placeholder="Search or enter a URL" autocomplete="url" required>
         <button type="submit" id="proxy-go">Search</button>
       </form>
-      <p class="proxy-status" id="proxy-status" role="status" aria-live="polite">Try an approved demo address, such as https://example.com</p>
-      <p class="proxy-limit-note">This is a restricted educational request inspector. It can read text and JSON responses; it does not render full websites or bypass network restrictions.</p>
+      <p class="proxy-status" id="proxy-status" role="status" aria-live="polite">Try https://example.com or an approved httpbin.org test.</p>
+      <p class="proxy-limit-note">CRC Proxy currently previews text and JSON from approved test domains. It does not display full webpages.</p>
     </section>
     <section class="proxy-results" aria-labelledby="response-title">
       <div class="proxy-results-top">
-        <h2 id="response-title">Response preview</h2>
+        <h2 id="response-title">Page preview</h2>
         <span id="proxy-response-code" class="proxy-code">No request yet</span>
       </div>
       <pre id="proxy-response" class="proxy-response" tabindex="0">Your approved request's response will appear here.</pre>
@@ -37,7 +37,7 @@
         <ol id="proxy-log" class="proxy-log"><li class="proxy-log-empty">No requests yet.</li></ol>
       </details>
     </section>
-    <p class="proxy-disclaimer">Proxy Lab only connects to domains explicitly allowed by the project server.</p>
+    <p class="proxy-disclaimer">CRC Proxy — only approved test domains can be opened.</p>
   </main>
 </body>
 </html>

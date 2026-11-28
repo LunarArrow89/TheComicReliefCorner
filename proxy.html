@@ -3,45 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Comic Relief Corner - Proxy Lab</title>
-  <link rel="stylesheet" href="style.css?v=proxy-lab">
-  <link rel="stylesheet" href="proxy.css?v=proxy-lab">
-  <script defer src="load.js?v=proxy-lab"></script>
-  <script defer src="proxy.js?v=proxy-lab"></script>
+  <title>Proxy Search - The Comic Relief Corner</title>
+  <link rel="stylesheet" href="style.css?v=proxy-search">
+  <link rel="stylesheet" href="proxy.css?v=proxy-search">
+  <script defer src="load.js?v=proxy-search"></script>
+  <script defer src="proxy.js?v=proxy-search"></script>
 </head>
-<body>
+<body class="proxy-search-body">
   <div id="sidebar-container"></div>
   <div id="header-container"></div>
   <main class="proxy-page">
-    <header class="proxy-heading">
-      <p class="proxy-eyebrow">THE COMIC RELIEF CORNER · EXPERIMENT</p>
-      <h1>Proxy Lab</h1>
-      <p>Send a request through your project server and inspect the response.</p>
-    </header>
-    <section class="proxy-panel" aria-labelledby="request-title">
-      <h2 id="request-title">Request a page</h2>
-      <form id="proxy-form">
-        <label for="proxy-url">Website URL</label>
-        <div class="proxy-input-row">
-          <input id="proxy-url" name="url" type="url" placeholder="https://example.com" autocomplete="url" required>
-          <button type="submit" id="proxy-go">Send request</button>
-        </div>
+    <section class="proxy-search-home" aria-labelledby="proxy-title">
+      <div class="proxy-brand" aria-hidden="true"><span class="brand-blue">P</span><span class="brand-red">r</span><span class="brand-yellow">o</span><span class="brand-blue">x</span><span class="brand-green">y</span></div>
+      <h1 id="proxy-title">Search through Proxy Lab</h1>
+      <p class="proxy-intro">Enter an approved HTTPS address to inspect its response.</p>
+      <form id="proxy-form" class="proxy-search-form">
+        <label class="visually-hidden" for="proxy-url">Website URL</label>
+        <span class="proxy-search-icon" aria-hidden="true">⌕</span>
+        <input id="proxy-url" name="url" type="url" placeholder="Enter a website URL" autocomplete="url" required>
+        <button type="submit" id="proxy-go">Search</button>
       </form>
-      <p class="proxy-help">Demo access is limited to the domains configured on the project server.</p>
-      <p id="proxy-status" class="proxy-status" role="status" aria-live="polite">Enter an approved URL to begin.</p>
+      <p class="proxy-status" id="proxy-status" role="status" aria-live="polite">Try an approved demo address, such as https://example.com</p>
+      <p class="proxy-limit-note">This is a restricted educational request inspector. It can read text and JSON responses; it does not render full websites or bypass network restrictions.</p>
     </section>
-    <section class="proxy-panel" aria-labelledby="response-title">
-      <div class="proxy-response-heading">
-        <h2 id="response-title">Server response</h2>
-        <span id="proxy-response-code" class="proxy-code">No response yet</span>
+    <section class="proxy-results" aria-labelledby="response-title">
+      <div class="proxy-results-top">
+        <h2 id="response-title">Response preview</h2>
+        <span id="proxy-response-code" class="proxy-code">No request yet</span>
       </div>
-      <pre id="proxy-response" class="proxy-response" tabindex="0">Your response text will appear here.</pre>
+      <pre id="proxy-response" class="proxy-response" tabindex="0">Your approved request's response will appear here.</pre>
+      <details class="proxy-history">
+        <summary>Request history</summary>
+        <ol id="proxy-log" class="proxy-log"><li class="proxy-log-empty">No requests yet.</li></ol>
+      </details>
     </section>
-    <section class="proxy-panel" aria-labelledby="log-title">
-      <h2 id="log-title">Request history</h2>
-      <ol id="proxy-log" class="proxy-log"><li class="proxy-log-empty">No requests yet.</li></ol>
-    </section>
-    <p class="proxy-disclaimer">Proxy Lab is an educational request inspector. It does not remove network restrictions, sign in to websites, or display remote pages as an embedded browser.</p>
+    <p class="proxy-disclaimer">Proxy Lab only connects to domains explicitly allowed by the project server.</p>
   </main>
 </body>
 </html>

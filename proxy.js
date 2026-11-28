@@ -1,5 +1,5 @@
 // Replace this with the deployed Node.js backend URL, without a trailing slash.
-const PROXY_API_BASE = "https://YOUR-BACKEND-HOST";
+const PROXY_API_BASE = "https://thecomicreliefcorner.onrender.com";
 document.addEventListener("DOMContentLoaded", () => {
   const form=document.getElementById("proxy-form"), input=document.getElementById("proxy-url");
   const button=document.getElementById("proxy-go"), status=document.getElementById("proxy-status");

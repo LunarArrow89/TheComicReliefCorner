@@ -1,15 +1,32 @@
-.proxy-page{margin-left:220px;margin-top:95px;width:calc(100% - 220px);max-width:1200px;padding:30px}
-.proxy-heading{margin-bottom:25px}.proxy-eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:8px}
-.proxy-heading h1{color:white;font-size:clamp(36px,5vw,54px);text-shadow:0 0 10px rgba(var(--accent-rgb),.45)}
-.proxy-heading>p:last-child{color:#ddd;margin-top:8px}
-.proxy-panel{background:#1f121b;border:1px solid rgba(var(--accent-rgb),.22);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.proxy-panel h2{color:white;font-size:19px;margin-bottom:15px}.proxy-panel label{display:block;color:#eee;font-size:14px;font-weight:700;margin-bottom:8px}
-.proxy-input-row{display:flex;gap:10px}.proxy-input-row input{min-width:0;flex:1;padding:13px 15px;color:white;background:#120910;border:1px solid rgba(var(--accent-rgb),.3);border-radius:10px;outline:none}
-.proxy-input-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14)}
-.proxy-input-row button{padding:12px 18px;border:1px solid var(--accent);border-radius:10px;color:white;background:#382033;font-weight:800;cursor:pointer}
-.proxy-input-row button:hover{background:#4a2942}.proxy-input-row button:disabled{opacity:.6;cursor:wait}
-.proxy-help,.proxy-disclaimer{color:#bbb;font-size:13px;line-height:1.5;margin-top:12px}.proxy-status{color:#f4c9e4;margin-top:12px;font-size:14px}
-.proxy-response-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.proxy-response-heading h2{margin-bottom:0}
-.proxy-code{color:#d9a9cb;font-size:12px;font-weight:700}.proxy-response{margin-top:15px;padding:16px;min-height:180px;max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#eee;background:#100a10;border:1px solid rgba(var(--accent-rgb),.16);border-radius:10px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
-.proxy-log{list-style:none;display:grid;gap:8px}.proxy-log li{padding:10px 12px;border-radius:9px;background:#120910;color:#ddd;font-size:13px;overflow-wrap:anywhere}.proxy-log .proxy-log-empty{color:#999}
-@media(max-width:700px){.proxy-page{margin-left:0;width:100%;margin-top:80px;padding:18px}.proxy-input-row{flex-direction:column}.proxy-input-row button{min-height:44px}}
+/* Clean search-page styling, inspired by familiar search layouts. */
+.proxy-search-body{background:#fff!important;color:#202124!important}
+.proxy-page{box-sizing:border-box;margin:0 auto!important;padding:0 24px 36px!important;width:100%!important;max-width:1000px!important;min-height:calc(100vh - 110px);display:flex;flex-direction:column;align-items:center}
+.proxy-search-home{width:100%;max-width:720px;margin:clamp(90px,17vh,170px) auto 32px;text-align:center}
+.proxy-brand{font-family:Arial,sans-serif;font-size:clamp(54px,9vw,76px);font-weight:600;letter-spacing:-5px;line-height:1.1;margin-bottom:18px}
+.brand-blue{color:#4285f4}.brand-red{color:#ea4335}.brand-yellow{color:#fbbc05}.brand-green{color:#34a853}
+.proxy-search-home h1{font:400 20px/1.4 Arial,sans-serif;color:#202124;margin:0 0 8px}
+.proxy-intro{font:14px/1.5 Arial,sans-serif;color:#5f6368;margin:0 0 24px}
+.proxy-search-form{height:54px;display:flex;align-items:center;gap:12px;border:1px solid #dfe1e5;border-radius:28px;padding:0 8px 0 18px;box-shadow:0 1px 6px rgba(32,33,36,.12);transition:box-shadow .15s,border-color .15s}
+.proxy-search-form:focus-within,.proxy-search-form:hover{box-shadow:0 1px 8px rgba(32,33,36,.24);border-color:transparent}
+.proxy-search-icon{font:32px/1 Arial,sans-serif;color:#9aa0a6;transform:rotate(-20deg)}
+.proxy-search-form input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#202124!important;font:16px Arial,sans-serif;padding:0!important}
+.proxy-search-form input::placeholder{color:#80868b}
+.proxy-search-form button{border:0;border-radius:22px;background:#f8f9fa;color:#3c4043;font:14px Arial,sans-serif;padding:11px 20px;cursor:pointer}
+.proxy-search-form button:hover{box-shadow:0 1px 1px rgba(0,0,0,.1);background:#f1f3f4}
+.proxy-search-form button:disabled{opacity:.55;cursor:wait}
+.proxy-status{font:13px/1.5 Arial,sans-serif;color:#5f6368;margin:18px auto 0;min-height:20px}
+.proxy-limit-note{max-width:600px;margin:16px auto 0;color:#70757a;font:12px/1.6 Arial,sans-serif}
+.proxy-results{display:none;width:100%;max-width:720px;margin:8px auto 0}
+.proxy-results.has-response{display:block}
+.proxy-results-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dadce0;padding:0 0 12px}
+.proxy-results h2{font:500 16px Arial,sans-serif;color:#202124;margin:0}
+.proxy-code{font:12px Arial,sans-serif;color:#5f6368}
+.proxy-response{margin:12px 0 0;padding:16px;min-height:100px;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#202124;background:#f8f9fa;border:1px solid #dadce0;border-radius:12px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.proxy-history{margin-top:16px;color:#3c4043;font:13px Arial,sans-serif}
+.proxy-history summary{cursor:pointer;color:#5f6368}
+.proxy-log{list-style:none;padding:0;display:grid;gap:8px}
+.proxy-log li{padding:10px 12px;border:1px solid #dadce0;border-radius:8px;color:#3c4043;overflow-wrap:anywhere}
+.proxy-log .proxy-log-empty{color:#80868b}
+.proxy-disclaimer{margin:26px auto 0;text-align:center;color:#80868b;font:12px/1.5 Arial,sans-serif}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){.proxy-page{padding:0 16px 28px!important}.proxy-search-home{margin-top:100px}.proxy-search-form{height:50px;gap:8px;padding-left:14px}.proxy-search-form button{padding:10px 14px}.proxy-search-form input{font-size:14px}}

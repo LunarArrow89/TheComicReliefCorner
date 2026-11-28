@@ -1,34 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Under Construction</title>
-    <!-- Strictly links to your stylesheet to inherit body background and formatting -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Comic Relief Corner - Proxy Lab</title>
+  <link rel="stylesheet" href="style.css?v=proxy-lab">
+  <link rel="stylesheet" href="proxy.css?v=proxy-lab">
+  <script defer src="load.js?v=proxy-lab"></script>
+  <script defer src="proxy.js?v=proxy-lab"></script>
 </head>
 <body>
-
-    <!-- 1. Sidebar Container (Positioned and sized automatically by style.css) -->
-    <div id="sidebar-container">
-        <object type="text/html" data="sidebar.html" style="width: 100%; height: 100%; border: none;"></object>
-    </div>
-
-    <!-- 2. Header Container (Positioned and sized automatically by style.css) -->
-    <div id="header-container">
-        <object type="text/html" data="header.html" style="width: 100%; height: 100%; border: none;"></object>
-    </div>
-
-    <!-- 3. Main content workspace inheriting your layout offsets (.main) -->
-    <main class="main">
-        
-        <!-- Uses your native pink-bordered block element style rules -->
-        <div class="note-box">
-            <h2>Under Construction 🚧</h2>
-            <p>Donate to speed up the development of this page</p>
+  <div id="sidebar-container"></div>
+  <div id="header-container"></div>
+  <main class="proxy-page">
+    <header class="proxy-heading">
+      <p class="proxy-eyebrow">THE COMIC RELIEF CORNER · EXPERIMENT</p>
+      <h1>Proxy Lab</h1>
+      <p>Send a request through your project server and inspect the response.</p>
+    </header>
+    <section class="proxy-panel" aria-labelledby="request-title">
+      <h2 id="request-title">Request a page</h2>
+      <form id="proxy-form">
+        <label for="proxy-url">Website URL</label>
+        <div class="proxy-input-row">
+          <input id="proxy-url" name="url" type="url" placeholder="https://example.com" autocomplete="url" required>
+          <button type="submit" id="proxy-go">Send request</button>
         </div>
-
-    </main>
-
+      </form>
+      <p class="proxy-help">Demo access is limited to the domains configured on the project server.</p>
+      <p id="proxy-status" class="proxy-status" role="status" aria-live="polite">Enter an approved URL to begin.</p>
+    </section>
+    <section class="proxy-panel" aria-labelledby="response-title">
+      <div class="proxy-response-heading">
+        <h2 id="response-title">Server response</h2>
+        <span id="proxy-response-code" class="proxy-code">No response yet</span>
+      </div>
+      <pre id="proxy-response" class="proxy-response" tabindex="0">Your response text will appear here.</pre>
+    </section>
+    <section class="proxy-panel" aria-labelledby="log-title">
+      <h2 id="log-title">Request history</h2>
+      <ol id="proxy-log" class="proxy-log"><li class="proxy-log-empty">No requests yet.</li></ol>
+    </section>
+    <p class="proxy-disclaimer">Proxy Lab is an educational request inspector. It does not remove network restrictions, sign in to websites, or display remote pages as an embedded browser.</p>
+  </main>
 </body>
 </html>

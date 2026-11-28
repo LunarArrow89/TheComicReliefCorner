@@ -14,14 +14,14 @@ const server=http.createServer(async(req,res)=>{
   let target;try{target=new URL(requestUrl.searchParams.get("url")||"");}
   catch{res.writeHead(400);return res.end(JSON.stringify({error:"A valid URL is required."}));}
   if(target.protocol!=="https:"||target.username||target.password||!ALLOWED_HOSTS.has(target.hostname)){
-    res.writeHead(403);return res.end(JSON.stringify({error:"This demo only permits HTTPS requests to example.com and httpbin.org."}));
+    res.writeHead(403);return res.end(JSON.stringify({error:"CRC Proxy only permits HTTPS requests to the approved demo domains example.com and httpbin.org."}));
   }
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
   try{
     const upstream=await fetch(target,{method:"GET",redirect:"manual",signal:controller.signal,headers:{Accept:"text/plain, application/json"}});
     if(upstream.status>=300&&upstream.status<400){res.writeHead(502);return res.end(JSON.stringify({error:"Redirects are disabled in this demonstration."}));}
     const type=upstream.headers.get("content-type")||"";
-    if(!type.includes("text/plain")&&!type.includes("application/json")){res.writeHead(415);return res.end(JSON.stringify({error:"This address returned a webpage (HTML). Proxy Lab only inspects text and JSON responses; it does not render full websites."}));}
+    if(!type.includes("text/plain")&&!type.includes("application/json")){res.writeHead(415);return res.end(JSON.stringify({error:"This address returned a webpage (HTML). CRC Proxy currently previews text and JSON responses only; it does not render full webpages."}));}
     const reader=upstream.body.getReader(),chunks=[];let total=0;
     while(true){const{done,value}=await reader.read();if(done)break;total+=value.byteLength;
       if(total>MAX_BYTES){await reader.cancel();res.writeHead(413);return res.end(JSON.stringify({error:"The response exceeded the 500 KB demo limit."}));}

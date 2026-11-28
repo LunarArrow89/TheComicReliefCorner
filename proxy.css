@@ -1,0 +1,15 @@
+.proxy-page{margin-left:220px;margin-top:95px;width:calc(100% - 220px);max-width:1200px;padding:30px}
+.proxy-heading{margin-bottom:25px}.proxy-eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:8px}
+.proxy-heading h1{color:white;font-size:clamp(36px,5vw,54px);text-shadow:0 0 10px rgba(var(--accent-rgb),.45)}
+.proxy-heading>p:last-child{color:#ddd;margin-top:8px}
+.proxy-panel{background:#1f121b;border:1px solid rgba(var(--accent-rgb),.22);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.proxy-panel h2{color:white;font-size:19px;margin-bottom:15px}.proxy-panel label{display:block;color:#eee;font-size:14px;font-weight:700;margin-bottom:8px}
+.proxy-input-row{display:flex;gap:10px}.proxy-input-row input{min-width:0;flex:1;padding:13px 15px;color:white;background:#120910;border:1px solid rgba(var(--accent-rgb),.3);border-radius:10px;outline:none}
+.proxy-input-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14)}
+.proxy-input-row button{padding:12px 18px;border:1px solid var(--accent);border-radius:10px;color:white;background:#382033;font-weight:800;cursor:pointer}
+.proxy-input-row button:hover{background:#4a2942}.proxy-input-row button:disabled{opacity:.6;cursor:wait}
+.proxy-help,.proxy-disclaimer{color:#bbb;font-size:13px;line-height:1.5;margin-top:12px}.proxy-status{color:#f4c9e4;margin-top:12px;font-size:14px}
+.proxy-response-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.proxy-response-heading h2{margin-bottom:0}
+.proxy-code{color:#d9a9cb;font-size:12px;font-weight:700}.proxy-response{margin-top:15px;padding:16px;min-height:180px;max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#eee;background:#100a10;border:1px solid rgba(var(--accent-rgb),.16);border-radius:10px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.proxy-log{list-style:none;display:grid;gap:8px}.proxy-log li{padding:10px 12px;border-radius:9px;background:#120910;color:#ddd;font-size:13px;overflow-wrap:anywhere}.proxy-log .proxy-log-empty{color:#999}
+@media(max-width:700px){.proxy-page{margin-left:0;width:100%;margin-top:80px;padding:18px}.proxy-input-row{flex-direction:column}.proxy-input-row button{min-height:44px}}

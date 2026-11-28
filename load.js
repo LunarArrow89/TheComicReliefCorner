@@ -58,6 +58,7 @@ function executeGlobalTemplateLighter() {
                 <a href="music.html" class="nav-btn"><img src="music-icon.png" alt="" class="nav-icon-img"> Music</a>
                 <a href="creators.html" class="nav-btn"><img src="creators-icon.png" alt="" class="nav-icon-img"> Creators</a>
                 <a href="chatroom.html" class="nav-btn"><img src="messenger.png" alt="" class="nav-icon-img"> Chatroom</a>
+                <a href="links.html" class="nav-btn"><img src="link.png" alt="" class="nav-icon-img" onerror="this.style.display='none'"> Links</a>
                 <a href="proxy.html" class="nav-btn"><img src="proxy-icon.png" alt="" class="nav-icon-img"> Proxy</a>
             `;
             sidebarWrap.replaceChildren(fallback);

@@ -728,3 +728,102 @@ processGlobalMiniplayerVisibility();
         }
     });
 })();
+
+
+/* GLOBAL WINTER SNOW — shared by every page that loads load.js.
+   The canvas is in the body's negative stacking layer, so page content,
+   navigation, controls, and embedded game screens remain above it. */
+(function setupComicReliefGlobalSnow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    function initializeSnow() {
+        if (!document.body || document.getElementById("comic-relief-global-snow")) return;
+
+        const style = document.createElement("style");
+        style.id = "comic-relief-global-snow-style";
+        style.textContent = `
+            body { isolation: isolate; }
+            #comic-relief-global-snow {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+                pointer-events: none;
+                display: block;
+            }
+        `;
+        document.head.appendChild(style);
+
+        const canvas = document.createElement("canvas");
+        canvas.id = "comic-relief-global-snow";
+        canvas.setAttribute("aria-hidden", "true");
+        document.body.prepend(canvas);
+
+        const ctx = canvas.getContext("2d", { alpha: true });
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let flakes = [];
+        let frame = 0;
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = Math.max(45, Math.min(150, Math.round(width / 9)));
+            flakes = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: 0.8 + Math.random() * 2.1,
+                speed: 0.45 + Math.random() * 1.15,
+                drift: (Math.random() - 0.5) * 0.55,
+                alpha: 0.28 + Math.random() * 0.58
+            }));
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            for (const flake of flakes) {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(255,255,255," + flake.alpha + ")";
+                ctx.fill();
+
+                flake.y += flake.speed;
+                flake.x += flake.drift + Math.sin(flake.y * 0.012) * 0.2;
+
+                if (flake.y > height + 5) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x < -5) flake.x = width + 5;
+                if (flake.x > width + 5) flake.x = -5;
+            }
+            frame = requestAnimationFrame(animate);
+        }
+
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                if (frame) cancelAnimationFrame(frame);
+                frame = 0;
+            } else if (!frame) {
+                animate();
+            }
+        });
+        animate();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeSnow, { once: true });
+    } else {
+        initializeSnow();
+    }
+})();
